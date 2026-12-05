@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Skill Tree, please cite it as below."
+title: "Skill Tree: one capable agent plus a folder tree of skills it loads on demand"
+type: software
+authors:
+  - family-names: Huff
+    given-names: Ryan Thomas
+    alias: NetworkNerd1337
+    website: "https://ryanthomashuff.com"
+repository-code: "https://github.com/NetworkNerd1337/Skill-Tree"
+url: "https://ryanthomashuff.com/skill-tree-agent-skills-open-source/"
+license: MIT
+date-released: "2026-12-05"
+keywords:
+  - agent skills
+  - AI agents
+  - agentic AI
+  - progressive disclosure
+  - context engineering
+  - MCP
+  - network automation

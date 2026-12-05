@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "network-inventory": {
+      "command": "python3",
+      "args": [
+        "/path/to/network-inventory-server.py"
+      ],
+      "env": {
+        "NETWORK_INVENTORY_API_URL": "https://your-inventory-api.example.com",
+        "NETWORK_INVENTORY_API_TOKEN": "your-api-token-here"
+      }
+    }
+  }
+}

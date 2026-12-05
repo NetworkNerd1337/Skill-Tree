@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the wiki first
+    url: https://github.com/NetworkNerd1337/Skill-Tree/wiki
+    about: The wiki covers the format, the loading rules, and troubleshooting.

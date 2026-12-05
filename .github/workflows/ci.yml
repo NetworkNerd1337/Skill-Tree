@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+
+      # Install PyYAML first: the runners do not preinstall it, and
+      # both the validator and the YAML check below need it.
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the skill validator
+        run: python3 tools/skill-check.py
+
+      - name: Run the tests
+        run: python3 -m pytest -q
+
+      - name: Validate YAML files
+        # Python ** globs skip hidden directories, so the workflow
+        # files under .github are listed explicitly.
+        run: python3 -c "import glob, yaml; files = sorted(set(glob.glob('**/*.yml', recursive=True) + glob.glob('**/*.yaml', recursive=True) + glob.glob('.github/**/*.yml', recursive=True) + glob.glob('.github/**/*.yaml', recursive=True))); [yaml.safe_load(open(f)) for f in files]; print('YAML OK:', len(files), 'files')"

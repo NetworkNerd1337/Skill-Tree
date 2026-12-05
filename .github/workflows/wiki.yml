@@ -1,0 +1,47 @@
+name: Publish Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/wiki/**
+  workflow_dispatch:
+
+# The repo's default workflow permissions are read-only, so the
+# GITHUB_TOKEN cannot push to the wiki without this grant.
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Publish the wiki
+        env:
+          WIKI_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git
+        run: |
+          set -e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          # The wiki git repo does not exist until its first page is
+          # created in the GitHub UI (Wiki tab). If it is missing,
+          # fail with a clear message instead of a cryptic error.
+          if ! git ls-remote "$WIKI_URL" HEAD >/dev/null 2>&1; then
+            echo "::error::The wiki repo does not exist yet. Create the first wiki page in the GitHub UI (Wiki tab), then re-run this workflow."
+            exit 1
+          fi
+          rm -rf /tmp/wiki
+          git clone --quiet "$WIKI_URL" /tmp/wiki
+          cp docs/wiki/*.md /tmp/wiki/
+          cd /tmp/wiki
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+          git commit -m "Publish wiki from docs/wiki"
+          git push --quiet
+          echo "Wiki published."
