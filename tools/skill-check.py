@@ -18,6 +18,11 @@ Checks each skills/<branch>/<skill-name>/ folder:
 - every leaf file in the folder is mentioned in the body
   (a warning only, not a failure)
 
+Also checks the trunk, SKILLS.md:
+
+- every skill folder has a trunk entry
+- every trunk entry points at a skill folder
+
 Usage: python3 tools/skill-check.py
 Exit 0 when the tree is clean, 1 when any check fails.
 """
@@ -42,17 +47,59 @@ def strip_code_fences(text):
     return FENCE_RE.sub("", text)
 
 
-def find_skills():
+def find_skills(skills_dir=None):
     skills = []
-    if not SKILLS_DIR.is_dir():
+    if skills_dir is None:
+        skills_dir = SKILLS_DIR
+    if not skills_dir.is_dir():
         return skills
-    for branch in sorted(SKILLS_DIR.iterdir()):
+    for branch in sorted(skills_dir.iterdir()):
         if not branch.is_dir():
             continue
         for skill in sorted(branch.iterdir()):
             if skill.is_dir():
                 skills.append(skill)
     return skills
+
+
+def parse_trunk(text):
+    listed = set()
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        link = cells[1]
+        if "SKILL.md" not in link:
+            continue
+        target = link[link.index("(") + 1: link.index(")")]
+        listed.add(target.rsplit("/SKILL.md", 1)[0])
+    return listed
+
+
+def find_skill_paths(skills_dir):
+    found = set()
+    if not skills_dir.is_dir():
+        return found
+    for branch in skills_dir.iterdir():
+        if not branch.is_dir():
+            continue
+        for skill in branch.iterdir():
+            if skill.is_dir() and (skill / "SKILL.md").is_file():
+                found.add(f"skills/{branch.name}/{skill.name}")
+    return found
+
+
+def check_trunk(skills_dir, trunk_text, errors):
+    on_disk = find_skill_paths(skills_dir)
+    listed = parse_trunk(trunk_text)
+    for path in sorted(on_disk - listed):
+        errors.append(f"{path}: folder has no trunk entry")
+    for path in sorted(listed - on_disk):
+        errors.append(
+            f"SKILLS.md: trunk entry {path} has no matching folder"
+        )
 
 
 def parse_frontmatter(text, errors, label):
@@ -171,17 +218,24 @@ def check_skill(skill_dir, errors, warnings):
                 warnings.append(f"{label}: leaf '{leaf.name}' is not mentioned in SKILL.md")
 
 
-def main():
+def run(root=None):
+    root = ROOT if root is None else Path(root)
     errors = []
     warnings = []
-    skills = find_skills()
-    if not skills:
-        print("No skills found under skills/.")
-        return 1
+    skills_dir = root / "skills"
+    skills = find_skills(skills_dir)
     for skill_dir in skills:
         check_skill(skill_dir, errors, warnings)
+    trunk_path = root / "SKILLS.md"
+    if not trunk_path.is_file():
+        errors.append("SKILLS.md: missing trunk index")
+    else:
+        check_trunk(skills_dir, trunk_path.read_text(encoding="utf-8"), errors)
     for warning in warnings:
         print(f"WARNING: {warning}")
+    if not skills and not errors:
+        print("No skills found under skills/.")
+        return 1
     if errors:
         print(f"\n{len(errors)} problem(s) in {len(skills)} skill(s):")
         for error in errors:
@@ -191,6 +245,10 @@ def main():
     if warnings:
         print(f"{len(warnings)} warning(s) listed above.")
     return 0
+
+
+def main():
+    return run(ROOT)
 
 
 if __name__ == "__main__":
