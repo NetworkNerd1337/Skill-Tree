@@ -19,11 +19,11 @@ The common causes, in order:
 - **A body link that does not resolve.** The linked file must
   exist in the skill folder, spelled exactly as linked.
 
-## The tests fail on the trunk
+## The validator fails on the trunk
 
 `SKILLS.md` and the skill folders disagree. Either a skill
 folder has no line in the trunk, or a trunk line points at a
-folder that does not exist. The test names the mismatch. Add
+folder that does not exist. The report names each one. Add
 the missing line or delete the stale one.
 
 ## The tests fail on a link

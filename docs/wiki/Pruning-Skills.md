@@ -13,7 +13,8 @@ grafting, and it is just as short.
    python3 tools/skill-check.py
    ```
 
-   Then run the tests:
+   It fails if the trunk line is still there. Then run the
+   tests:
 
    ```bash
    pytest

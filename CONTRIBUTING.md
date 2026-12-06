@@ -22,7 +22,9 @@ a skill. Try it, break it, and tell me what happened.
    pytest
    ```
 
-   Both must pass before you open a pull request.
+   Both must pass before you open a pull request. The validator
+   checks each skill folder and checks that `SKILLS.md` matches
+   the folders on disk.
 
 ## Fixing a skill
 

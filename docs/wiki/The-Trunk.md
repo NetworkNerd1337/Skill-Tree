@@ -37,8 +37,10 @@ Two rules, enforced by the checks:
   trunk.
 - Every line in the trunk points at a real skill folder.
 
-If either rule breaks, the tests fail. The fix is to add the
-missing line or delete the stale one, then run the checks:
+If either rule breaks, the validator fails and names the
+problem: a folder with no trunk entry, or a trunk entry with
+no matching folder. Add the missing line or delete the stale
+one, then run the checks:
 
 ```bash
 python3 tools/skill-check.py

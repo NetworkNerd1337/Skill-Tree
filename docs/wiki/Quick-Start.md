@@ -47,8 +47,9 @@ python3 tools/skill-check.py
 pytest
 ```
 
-Both must pass. The validator checks every skill folder. The
-tests check the validator, the trunk index, the YAML files, and
-every internal link in the repo. See [The Validator](The-Validator).
+Both must pass. The validator checks every skill folder and
+the trunk. The tests run that same check, then check the YAML
+files and every internal link in the repo. See
+[The Validator](The-Validator).
 
 Next: [The Format](The-Format)

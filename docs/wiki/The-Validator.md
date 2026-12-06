@@ -1,7 +1,8 @@
 # The Validator
 
 The validator is `tools/skill-check.py`. It checks every skill
-folder in the tree. Run it from the repo root:
+folder in the tree, and it checks that `SKILLS.md` matches
+those folders. Run it from the repo root:
 
 ```bash
 python3 tools/skill-check.py
@@ -28,14 +29,21 @@ otherwise. It needs PyYAML, which is in `requirements.txt`.
   one is a warning, not a failure: the validator lists it and
   still exits 0.
 
+## What it checks on the trunk
+
+- Every skill folder under `skills/` has a line in `SKILLS.md`.
+- Every skill line in `SKILLS.md` points at a skill folder
+  that exists.
+
+If either one is wrong, the validator fails. The report names
+each problem: a folder with no trunk entry, or a trunk entry
+with no matching folder.
+
 ## What it does not check
 
 - Whether the instructions are good. A skill can pass every
   check and still be a bad skill. The validator checks the
   shape, not the sense.
-- Whether the trunk index is consistent. The test suite checks
-  that: `pytest` fails if `SKILLS.md` lists a skill that does
-  not exist, or misses one that does.
 - Whether the links in other files resolve. The test suite
   checks every internal Markdown link in the repo.
 

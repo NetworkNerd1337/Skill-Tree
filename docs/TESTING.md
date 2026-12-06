@@ -6,8 +6,10 @@ How the repo gets checked, and what I have not checked.
 
 Run from the repo root with `pip install -r requirements.txt`:
 
-- `python3 tools/skill-check.py` validates every skill folder: the
-  frontmatter fields, the trunk line, and the leaf links.
+- `python3 tools/skill-check.py` validates every skill folder and
+  the trunk. It checks the frontmatter fields and the leaf links,
+  and it fails if a skill folder has no line in `SKILLS.md` or a
+  trunk line points at a folder that is not there.
 - `pytest` runs the validator, the trunk index check, the YAML parse
   check, the placeholder text check, the MCP checks, and a check that
   every internal Markdown link resolves.

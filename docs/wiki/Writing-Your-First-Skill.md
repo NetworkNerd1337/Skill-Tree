@@ -38,7 +38,7 @@ loaded for jobs it was never meant for.
    python3 tools/skill-check.py
    ```
 
-   Then run the tests:
+   It checks the new folder and the trunk. Then run the tests:
 
    ```bash
    pytest

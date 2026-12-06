@@ -16,6 +16,9 @@ step and no registry. Grafting is copying a folder.
    python3 tools/skill-check.py
    ```
 
+   It checks the new folder and the trunk. A folder with no
+   line in `SKILLS.md`, or a line with no folder, fails here.
+
    Then run the tests:
 
    ```bash
@@ -48,8 +51,9 @@ line, and run the validator. The full guide is
   and the exact problem. Common causes are a missing required
   field, a description that is too long, or a leaf the body
   never mentions.
-- **The tests fail on the trunk.** The new skill has no line in
-  `SKILLS.md`, or the line points at the wrong folder. The
-  test names the mismatch.
+- **The validator fails on the trunk.** The new skill has no
+  line in `SKILLS.md`, or a line points at a folder that is
+  not there. The report names the mismatch. Add the missing
+  line or delete the stale one.
 
 Next: [Pruning Skills](Pruning-Skills)

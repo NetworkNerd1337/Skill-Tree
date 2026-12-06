@@ -63,6 +63,7 @@ the skill when the request matches one of these.
 
 **Validator**
 `tools/skill-check.py`. Checks every skill folder against the
-format and reports problems.
+format, checks that the trunk lists those folders, and reports
+problems.
 
 Next: [Contributing](Contributing)

@@ -189,8 +189,10 @@ registry.
 2. Add one line for it in `SKILLS.md`.
 3. Run the validator: `python3 tools/skill-check.py`.
 
-If the validator is clean, the skill is live. The next session
-that reads the trunk will see it.
+The validator checks the skill folder and the trunk. A folder
+with no line in `SKILLS.md`, or a line with no folder, fails
+the run. If the validator exits 0, the skill is live. The next
+session that reads the trunk will see it.
 
 ## Pruning a skill out
 
@@ -198,7 +200,9 @@ that reads the trunk will see it.
 2. Remove its line from `SKILLS.md`.
 3. Run the validator: `python3 tools/skill-check.py`.
 
-Nothing else references a skill, so nothing else breaks.
+The same trunk check fails if the line is still in `SKILLS.md`
+after the folder is gone. Nothing else references a skill, so
+nothing else breaks.
 
 ## Naming rules
 
@@ -226,7 +230,9 @@ every file linked from the body exists, and every leaf is
 mentioned in the body. When a skill has an `mcp` block it checks
 that too: the block is a mapping, `server` is a non-empty string,
 `tools` is a non-empty list of tool names, and `config`, when
-present, names a file that exists in the skill folder. It exits 0
-when the tree is clean and non-zero with a report otherwise. The
-test suite in `tests/` runs the same check plus trunk consistency
-and link checks; run it with `pytest`.
+present, names a file that exists in the skill folder. It also
+checks the trunk: every skill folder has a line in `SKILLS.md`,
+and every skill line points at a skill folder. It exits 0 when
+the tree is clean and non-zero with a report otherwise. The
+test suite in `tests/` runs the same check plus link checks;
+run it with `pytest`.

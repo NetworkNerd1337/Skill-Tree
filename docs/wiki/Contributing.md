@@ -23,7 +23,8 @@ happened.
    pytest
    ```
 
-   Both must pass before you open a pull request.
+   Both must pass before you open a pull request. The validator
+   checks each skill folder and the trunk.
 
 ## Fixing a skill
 

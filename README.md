@@ -189,6 +189,10 @@ free, local-first Mermaid editor for network diagrams.
    python3 tools/skill-check.py
    ```
 
+   It checks the skill folder and the trunk. A folder missing
+   from `SKILLS.md`, or a trunk line with no folder, fails the
+   run.
+
 The full guide is in the
 [wiki](https://github.com/NetworkNerd1337/Skill-Tree/wiki/Writing-Your-First-Skill).
 
